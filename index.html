@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LibTrack</title>
+
+    <style>           
+        body {
+            font-family: Arial;
+            background: white;
+            text-align: center;
+        }
+
+        h1 {
+            background: navy;
+            color: white;
+            padding: 15px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px;
+            background: navy;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        th {
+            background: lightblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>LibTrack - Digital Library</h1>
+
+    <h3>Add New Book</h3>
+
+    <input type="text" id="name" placeholder="Book Name">
+    <input type="text" id="author" placeholder="Author Name">
+
+    <button onclick="addBook()">Add Book</button>
+
+    <h3>Search Book</h3>
+
+    <input type="text" id="search" placeholder="Enter Book Name"
+    oninput="displayBooks()">
+
+    <h3>Book Details</h3>
+
+    <table>
+        <tr>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tbody id="bookList"></tbody>
+    </table>
+
+    <script>
+
+        let books = [];
+
+        function addBook() {
+
+            let name = document.getElementById("name").value;
+            let author = document.getElementById("author").value;
+
+            if (name == "" || author == "") {
+                alert("Enter all details");
+                return;
+            }
+
+            books.push({
+                name: name,
+                author: author,
+                status: "Available"
+            });
+
+            document.getElementById("name").value = "";
+            document.getElementById("author").value = "";
+
+            displayBooks();
+        }
+
+        function displayBooks() {
+
+            let list = document.getElementById("bookList");
+            let search = document.getElementById("search").value.toLowerCase();
+
+            list.innerHTML = "";
+
+            books.forEach((book, index) => {
+
+                if (book.name.toLowerCase().includes(search)) {
+
+                    list.innerHTML += `
+                    <tr>
+                        <td>${book.name}</td>
+                        <td>${book.author}</td>
+                        <td>${book.status}</td>
+
+                        <td>
+                            <button onclick="issueBook(${index})">
+                                ${book.status == "Available" ? "Issue" : "Return"}
+                            </button>
+
+                            <button onclick="deleteBook(${index})">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                    `;
+                }
+            });
+        }
+
+        function issueBook(index) {
+
+            if (books[index].status == "Available") {
+                books[index].status = "Issued";
+            }
+            else {
+                books[index].status = "Available";
+            }
+
+            displayBooks();
+        }
+
+        function deleteBook(index) {
+
+            books.splice(index, 1);
+
+            displayBooks();
+        }
+
+    </script>
+
+</body>
+</html>
